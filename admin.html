@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Panel</title></head>
+<body>
+
+<h2>Generate Key</h2>
+
+<input id="prefix" placeholder="Prefix (VIP)">
+<select id="hours">
+<option value="1">1 Hour</option>
+<option value="12" selected>12 Hours</option>
+<option value="24">24 Hours</option>
+</select>
+
+<button onclick="generate()">Generate</button>
+
+<p id="output"></p>
+
+<script>
+const API = "http://localhost:3000";
+
+async function generate(){
+  const prefix = document.getElementById("prefix").value;
+  const hours = document.getElementById("hours").value;
+
+  const res = await fetch(API + "/generate", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ prefix, hours: Number(hours) })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText =
+    data.key + " (expires: " + new Date(data.expiresAt).toLocaleString() + ")";
+}
+</script>
+
+</body>
+</html>

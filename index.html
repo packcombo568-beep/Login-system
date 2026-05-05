@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Verify Key</title></head>
+<body>
+
+<h2>Verify Key</h2>
+
+<input id="key" placeholder="Enter key">
+<button onclick="verify()">Verify</button>
+
+<p id="result"></p>
+
+<script>
+const API = "http://localhost:3000";
+
+function getDeviceId(){
+  let id = localStorage.getItem("deviceId");
+  if(!id){
+    id = Math.random().toString(36).substring(2) + Date.now();
+    localStorage.setItem("deviceId", id);
+  }
+  return id;
+}
+
+async function verify(){
+  const key = document.getElementById("key").value;
+
+  const res = await fetch(API + "/verify", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ key, deviceId: getDeviceId() })
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText = data.message;
+}
+</script>
+
+</body>
+</html>
